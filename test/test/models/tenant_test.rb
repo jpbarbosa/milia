@@ -173,7 +173,7 @@ RESTRICT_SNIPPET = 'posts.tenant_id = 1 AND zines.tenant_id = 1'
       
       assert_raise(::Milia::Control::InvalidTenantAccess,
          "InvalidTenantAccess if tenants dont match"){
-         target.update_attributes( :first_name => "duck walk" )
+         target.update( :first_name => "duck walk" )
       }
      end  # should do
 
@@ -205,7 +205,7 @@ RESTRICT_SNIPPET = 'posts.tenant_id = 1 AND zines.tenant_id = 1'
     should 'raise exception if tid not nil - save' do
       tenant = tenants(:tenant_1)
       assert_raise(::Milia::Control::InvalidTenantAccess) {
-        tenant.update_attributes( tenant_id: 3, name: 'wild blue2' )
+        tenant.update( tenant_id: 3, name: 'wild blue2' )
       }
 
     end  # should do
